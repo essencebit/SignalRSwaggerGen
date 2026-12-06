@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-#if NET10_0
+#if NET10_0 || NET11_0
 using Microsoft.OpenApi;
 #else
 using Microsoft.OpenApi.Models;

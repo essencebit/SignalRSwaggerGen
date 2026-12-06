@@ -137,7 +137,7 @@
             <exception cref="T:System.ArgumentNullException">Thrown if <paramref name="paths"/> or any of its items is null</exception>
             <exception cref="T:System.ArgumentException">Thrown if <paramref name="paths"/> is empty or any of its items does not exist</exception>
         </member>
-        <member name="M:SignalRSwaggerGen.SignalRSwaggerGenOptions.AddSecurityRequirement(Microsoft.OpenApi.Models.OpenApiSecurityRequirement)">
+        <member name="M:SignalRSwaggerGen.SignalRSwaggerGenOptions.AddSecurityRequirement(Microsoft.OpenApi.OpenApiSecurityRequirement)">
             <summary>
             Specify a security requirement to be applied for all hubs.
             Can be overridden for a specific hub/method using <see cref="T:Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute"/> or <see cref="P:Microsoft.AspNetCore.Authorization.AuthorizeAttribute.AuthenticationSchemes"/>.
@@ -146,7 +146,7 @@
             <param name="securityRequirement">Security requirement</param>
             <exception cref="T:System.ArgumentNullException">Thrown if <paramref name="securityRequirement"/> is null</exception>
         </member>
-        <member name="M:SignalRSwaggerGen.SignalRSwaggerGenOptions.AddSecurityRequirements(System.Collections.Generic.IEnumerable{Microsoft.OpenApi.Models.OpenApiSecurityRequirement})">
+        <member name="M:SignalRSwaggerGen.SignalRSwaggerGenOptions.AddSecurityRequirements(System.Collections.Generic.IEnumerable{Microsoft.OpenApi.OpenApiSecurityRequirement})">
             <summary>
             Specify a list of security requirements to be applied for all hubs.
             Can be overridden for a specific hub/method using <see cref="T:Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute"/> or <see cref="P:Microsoft.AspNetCore.Authorization.AuthorizeAttribute.AuthenticationSchemes"/>.
@@ -156,7 +156,7 @@
             <exception cref="T:System.ArgumentNullException">Thrown if <paramref name="securityRequirements"/> or any of its items is null</exception>
             <exception cref="T:System.ArgumentException">Thrown if <paramref name="securityRequirements"/> is empty</exception>
         </member>
-        <member name="M:SignalRSwaggerGen.SignalRSwaggerGenOptions.AddSecurityRequirements(Microsoft.OpenApi.Models.OpenApiSecurityRequirement[])">
+        <member name="M:SignalRSwaggerGen.SignalRSwaggerGenOptions.AddSecurityRequirements(Microsoft.OpenApi.OpenApiSecurityRequirement[])">
             <summary>
             Specify a list of security requirements to be applied for all hubs.
             Can be overridden for a specific hub/method using <see cref="T:Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute"/> or <see cref="P:Microsoft.AspNetCore.Authorization.AuthorizeAttribute.AuthenticationSchemes"/>.

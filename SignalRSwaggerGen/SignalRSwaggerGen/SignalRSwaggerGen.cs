@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
-#if NET10_0
+#if NET10_0 || NET11_0
 using Microsoft.OpenApi;
 #else
 using Microsoft.OpenApi.Models;
@@ -63,7 +63,7 @@ namespace SignalRSwaggerGen
 			var methods = GetHubMethods(hub, hubAttribute);
 			var methodAttributes = methods.ToDictionary(x => x, x => x.GetCustomAttribute<SignalRMethodAttribute>());
 			var methodNames = methods.ToDictionary(x => x, x => GetMethodName(x, hubAttribute, methodAttributes[x]));
-#if NET10_0
+#if NET10_0 || NET11_0
 			swaggerDoc.Tags ??= new HashSet<OpenApiTag>();
 #endif
 			swaggerDoc.Tags.Add(new OpenApiTag { Name = hubTag, Description = hubDescription });
@@ -154,7 +154,7 @@ namespace SignalRSwaggerGen
 				methodPath,
 				new OpenApiPathItem
 				{
-#if NET10_0
+#if NET10_0 || NET11_0
 					Operations = new Dictionary<HttpMethod, OpenApiOperation>
 					{
 						{
@@ -176,7 +176,7 @@ namespace SignalRSwaggerGen
 			ApplyOperationFilters(operation, swaggerDoc, context, method, apiDescription);
 		}
 
-#if NET10_0
+#if NET10_0 || NET11_0
 		private static HashSet<OpenApiTagReference> ToOpenApiTags(string tag)
 		{
 			return new HashSet<OpenApiTagReference> { new OpenApiTagReference(tag) };
@@ -205,7 +205,7 @@ namespace SignalRSwaggerGen
 					?? Enumerable.Empty<string>())
 				.Select(x => x.Trim())
 				.Distinct()
-#if NET10_0
+#if NET10_0 || NET11_0
 				.Select(x => new OpenApiSecuritySchemeReference(x))
 #else
 				.Select(x => new OpenApiSecurityScheme
@@ -229,7 +229,7 @@ namespace SignalRSwaggerGen
 			var securityRequirement = new OpenApiSecurityRequirement();
 			foreach (var securityScheme in securitySchemes)
 			{
-#if NET10_0
+#if NET10_0 || NET11_0
 				securityRequirement.Add(securityScheme, []);
 #else
 				securityRequirement.Add(securityScheme, Array.Empty<string>());
@@ -239,7 +239,7 @@ namespace SignalRSwaggerGen
 			return new List<OpenApiSecurityRequirement> { securityRequirement };
 		}
 
-#if NET10_0
+#if NET10_0 || NET11_0
 		private List<IOpenApiParameter> ToOpenApiParameters(
 #else
 		private List<OpenApiParameter> ToOpenApiParameters(
@@ -279,7 +279,7 @@ namespace SignalRSwaggerGen
 					};
 					var apiDescription = GetParameterApiDescription(tag, methodPath, operationType, methodSummary, methodDescription, param, paramType, paramDescription);
 					ApplyParameterFilters(parameter, swaggerDoc, context, param, apiDescription);
-#if NET10_0
+#if NET10_0 || NET11_0
 					return (IOpenApiParameter)parameter;
 #else
 					return parameter;
@@ -368,7 +368,7 @@ namespace SignalRSwaggerGen
 				|| (methodAttribute?.Deprecated ?? false);
 		}
 
-#if NET10_0
+#if NET10_0 || NET11_0
 		private static IOpenApiSchema GetRequestBodyOpenApiSchema(
 			DocumentFilterContext context,
 			ParameterInfo param,
@@ -430,7 +430,7 @@ namespace SignalRSwaggerGen
 		}
 #endif
 
-#if NET10_0
+#if NET10_0 || NET11_0
 		private static IOpenApiSchema GetOpenApiSchema(DocumentFilterContext context, Type type)
 		{
 			if (!context.SchemaRepository.TryLookupByType(type, out OpenApiSchemaReference schema))
@@ -469,7 +469,7 @@ namespace SignalRSwaggerGen
 #endif
 
 		private static OpenApiMediaType GetOpenApiMediaType(
-#if NET10_0
+#if NET10_0 || NET11_0
 			IOpenApiSchema schema,
 #else
 			OpenApiSchema schema,
@@ -495,6 +495,23 @@ namespace SignalRSwaggerGen
 			};
 		}
 
+#if NET11_0
+		private static Dictionary<string, IOpenApiMediaType> GetContentByMediaType(OpenApiMediaType mediaType, bool isFormData)
+		{
+			return isFormData
+				? new Dictionary<string, IOpenApiMediaType>
+				{
+					{ "multipart/form-data", mediaType }
+				}
+				: new Dictionary<string, IOpenApiMediaType>
+				{
+					{ "application/json", mediaType },
+					{ "text/json", mediaType },
+					{ "text/plain", mediaType },
+				};
+		}
+#else
+
 		private static Dictionary<string, OpenApiMediaType> GetContentByMediaType(OpenApiMediaType mediaType, bool isFormData)
 		{
 			return isFormData
@@ -509,6 +526,7 @@ namespace SignalRSwaggerGen
 					{ "text/plain", mediaType },
 				};
 		}
+#endif
 
 		private bool HubShouldBeDisplayedOnDocument(DocumentFilterContext context, SignalRHubAttribute hubAttribute)
 		{
@@ -593,7 +611,7 @@ namespace SignalRSwaggerGen
 			return operationType;
 		}
 
-#if NET10_0
+#if NET10_0 || NET11_0
 		private static HttpMethod ToHttpMethod(Operation operationType)
 		{
 			return operationType switch
@@ -857,7 +875,7 @@ namespace SignalRSwaggerGen
 		{
 			foreach (var filter in _options.OperationFilters)
 			{
-#if NET10_0
+#if NET10_0 || NET11_0
 				filter.Apply(
 					operation,
 					new OperationFilterContext(
@@ -887,7 +905,7 @@ namespace SignalRSwaggerGen
 		{
 			foreach (var filter in _options.ParameterFilters)
 			{
-#if NET10_0
+#if NET10_0 || NET11_0
 				filter.Apply(
 					parameter,
 					new ParameterFilterContext(
@@ -916,7 +934,7 @@ namespace SignalRSwaggerGen
 		{
 			foreach (var filter in _options.RequestBodyFilters)
 			{
-#if NET10_0
+#if NET10_0 || NET11_0
 				filter.Apply(
 					requestBody,
 					new RequestBodyFilterContext(
